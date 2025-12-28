@@ -5,7 +5,7 @@ services:
     image: amazon/dynamodb-local
     container_name: dynamodb-local
     ports:
-      - "9000:8000"       # Host port 9000 -> container port 8000
+      - "9010:8000"       # Host port 9000 -> container port 8000
     command: "-jar DynamoDBLocal.jar -inMemory -sharedDb"
     # No volume needed for inMemory mode
     environment:

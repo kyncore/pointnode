@@ -103,7 +103,7 @@
 //   // }
 
 //   // const tokens = await dynamodb.queryByUser(token_table, userId);
-  
+
 //   // if (tokens.length > 0 && tokens[0].device_id !== device_id) {
 //   //     console.log("OTHER DEVICE LOGGED IN");
 //   //     throw 998;
@@ -168,7 +168,7 @@
 //     const now = Math.floor(Date.now() / 1000);
 //     const expirySeconds = getExpirySeconds(JWT_REFRESH_EXPIRES_IN);
 //     const expired_at = now + expirySeconds;
-  
+
 //     if (process.env.LOCALDEV === 'dev') {
 //       return;
 //     }
@@ -185,3 +185,13 @@
 // export const deleteUserWithToken = async (user_id: string, token: string) => {
 //    return dynamodb.deleteAllTokensForUser(token_table, user_id);
 // };
+import jwt from 'jsonwebtoken';
+const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET || 'dev-secret';
+
+export function createAccessToken(userRequestId: string): string {
+    return jwt.sign(
+        { user_request_id: userRequestId },
+        ACCESS_TOKEN_SECRET,
+        { expiresIn: '30s' }
+    );
+}
