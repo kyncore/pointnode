@@ -10,7 +10,9 @@
     "test:watch": "cd tests/api && npm run test:api:watch",
     "start": "nodemon handler",
     "build": "tsc",
-    "prepare-layer": "bash ./prepare-layer.sh"
+    "prepare-layer": "bash ./prepare-layer.sh",
+      "dev": "ts-node-dev -r tsconfig-paths/register src/server.ts"
+
   },
   "keywords": [],
   "author": "",
@@ -52,8 +54,11 @@
     "dynamodb-local": "0.0.36",
     "prettier": "3.6.2",
     "serverless-dotenv-plugin": "6.0.0",
+    "serverless-dynamodb-local": "^0.2.40",
     "serverless-offline": "13.9.0",
     "ts-jest": "29.4.5",
-    "typescript": "5.9.2"
+    "ts-node-dev": "^2.0.0",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.9.2"
   }
 }

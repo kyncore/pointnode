@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  dynamodb-local:
+    image: amazon/dynamodb-local
+    container_name: dynamodb-local
+    ports:
+      - "9000:8000"       # Host port 9000 -> container port 8000
+    command: "-jar DynamoDBLocal.jar -inMemory -sharedDb"
+    # No volume needed for inMemory mode
+    environment:
+      AWS_ACCESS_KEY_ID: fakeAccessKeyId
+      AWS_SECRET_ACCESS_KEY: fakeSecretAccessKey
+      AWS_REGION: ap-northeast-1
+
+# Optional: if you want persistent storage instead of inMemory
+# volumes:
+#   dynamodb-data:

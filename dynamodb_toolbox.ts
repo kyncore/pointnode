@@ -7,7 +7,7 @@ const isLocal = process.env.DYNAMODB_LOCAL === 'true';
 export const dynamoDBClient = new DynamoDBClient(
   isLocal
     ? {
-        endpoint: 'http://localhost:8000',
+        endpoint: 'http://localhost:9000',
         region: 'local',
         credentials: {
           accessKeyId: 'fakeAccessKeyId',

@@ -3,8 +3,8 @@ import { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
 
 // DynamoDB client for local development
 const client = new DynamoDBClient({
-  region: 'local',
-  endpoint: 'http://localhost:8000',
+  region: 'ap-northeast-1',
+  endpoint: 'http://localhost:9000',
   credentials: {
     accessKeyId: 'fakeAccessKeyId',
     secretAccessKey: 'fakeSecretAccessKey',

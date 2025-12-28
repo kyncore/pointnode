@@ -12,6 +12,17 @@ custom:
     dev: serverless-framework-user
     # prod: serverless-framework-user
     # stg: serverless-framework-user
+  dynamodb:
+    stages:
+      - local        # only runs for local stage
+    start:
+      docker: true
+      port: 8000
+      inMemory: true
+      migrate: true
+      seed: true
+      convertEmptyValues: true
+
 
 stages:
   dev:
@@ -24,6 +35,7 @@ stages:
 plugins:
   - serverless-offline
   - serverless-deployment-bucket
+  - serverless-dynamodb-local
 package:
   individually: true
   # patterns:
