@@ -1,0 +1,28 @@
+furusato-main:
+  name: Furusato-Main-Lambda-${sls:stage}
+  handler: dist/handlers/furusato-main.handler
+  description: "Furusato User Main Lambda"
+  runtime: nodejs22.x
+  timeout: 25
+  layers:
+    - { Ref: DependenciesLambdaLayer }
+  package:
+    patterns:
+      - "!**/**"
+      - "dist/**"
+      - "certificate/**"
+  vpc:
+    securityGroupIds:
+      - ${param:vpc_sg_id}
+    subnetIds:
+      - ${param:private_nat_subnet_id1}
+      - ${param:private_nat_subnet_id2}
+  events:
+    - http:
+        path: /furusato/product/request
+        method: GET    
+    - http:
+        path: /furusato/admin/request
+        method: POST
+
+  role: LotteryLambdaMainRole

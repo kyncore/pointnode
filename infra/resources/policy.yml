@@ -1,0 +1,59 @@
+Resources:
+  LOTTERYUSERLOGPOLICY:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action:
+              - logs:CreateLogGroup
+              - logs:CreateLogStream
+              - logs:PutLogEvents
+            Resource:
+              - "Fn::Join":
+                  - ":"
+                  - - "arn:aws:logs"
+                    - Ref: "AWS::Region"
+                    - Ref: "AWS::AccountId"
+                    - "log-group:/aws/lambda/*:*:*"
+  # LOTTERYSECRETPOLICY:
+  #   Type: AWS::IAM::ManagedPolicy
+  #   Properties:
+  #     PolicyDocument:
+  #       Version: "2012-10-17"
+  #       Statement:
+  #         - Effect: Allow
+  #           Action:
+  #             - secretsmanager:GetSecretValue
+  #           Resource:
+  #             - "Fn::Join":
+  #                 - ":"
+  #                 - - "arn:aws:secretsmanager"
+  #                   - Ref: "AWS::Region"
+  #                   - Ref: "AWS::AccountId"
+  #                   - "secret"
+  #                   - ${param:secret_arn}
+  LOTTERYUSERDYNAMODBPOLICY:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action:
+              - dynamodb:Query
+              - dynamodb:Scan
+              - dynamodb:GetItem
+              - dynamodb:DescribeTable
+              - dynamodb:PutItem
+              - dynamodb:DeleteItem
+            Resource:
+              - "arn:aws:dynamodb:*:*:table/${param:otp_db}"
+              - "arn:aws:dynamodb:*:*:table/${param:setting_db}"
+              - "arn:aws:dynamodb:*:*:table/${param:user_db}"
+              - "arn:aws:dynamodb:*:*:table/${param:hakoudai_db}"
+              - "arn:aws:dynamodb:*:*:table/${param:admin_db}"
+              - "arn:aws:dynamodb:*:*:table/${param:form_db}"
+              - "arn:aws:dynamodb:*:*:table/${param:event_db}"
+              - "arn:aws:dynamodb:*:*:table/${param:winner_db}"

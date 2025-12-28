@@ -1,0 +1,12 @@
+Resources:
+  ApiGatewayRestApi:
+    Type: AWS::ApiGateway::RestApi
+    DeletionPolicy: Retain
+    Properties:
+      Description: ${param:api_gw_desc}
+      Name: ${param:api_gw_name}
+      EndpointConfiguration:
+        Types: 
+          - ${param:api_gw_endpoint_type}
+
+        

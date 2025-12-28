@@ -1,0 +1,43 @@
+Resources:
+  LotteryLambdaMainRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Path: /
+      RoleName: Furusato-Lambda-Main-Role-${sls:stage}
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+        - !Ref LOTTERYUSERLOGPOLICY
+        # - !Ref LOTTERYSECRETPOLICY
+        - !Ref LOTTERYUSERDYNAMODBPOLICY
+
+  LotteryAuthorizerLambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Path: /
+      RoleName: Furusato-Lambda-Authorizer-Role-${sls:stage}
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+        - !Ref LOTTERYUSERLOGPOLICY
+        # - !Ref LOTTERYSECRETPOLICY
+        # - !Ref LOTTERYDYNAMODBPOLICY
+
+
+  

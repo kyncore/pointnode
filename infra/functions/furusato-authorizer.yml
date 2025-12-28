@@ -1,0 +1,22 @@
+# furusato-authorizer:
+#   name: Furusato-Authorizer-Lambda-${sls:stage}
+#   handler: handlers/furusato-authorizer.handler
+#   description: "Lottery USER Authorizer Lambda"
+#   runtime: nodejs22.x
+#   timeout: 25
+#   memorySize: 256
+#   layers:
+#     - { Ref: DependenciesLambdaLayer }
+#   package:
+#     patterns:
+#       - "!**/**"
+#       - "dist/**"
+#       - "certificate/**"
+#   vpc:
+#     securityGroupIds:
+#       - ${param:vpc_sg_id}
+#     subnetIds:
+#       - ${param:private_nat_subnet_id1}
+#       - ${param:private_nat_subnet_id2}
+
+#   role: LotteryAuthorizerLambdaRole

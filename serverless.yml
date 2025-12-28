@@ -1,0 +1,66 @@
+app: furusato-api
+service: furusato-api-service
+frameworkVersion: "4"
+
+custom:
+  dotenvPlugin:
+    enabled:
+      - offline
+  deploymentBucket:
+    blockPublicAccess: true
+  profiles:
+    dev: serverless-framework-user
+    # prod: serverless-framework-user
+    # stg: serverless-framework-user
+
+stages:
+  dev:
+    params: ${file(./infra/env/${sls:stage}.yml)}
+  prod:
+    params: ${file(./infra/env/${sls:stage}.yml)}
+  stg:
+    params: ${file(./infra/env/${sls:stage}.yml)}
+
+plugins:
+  - serverless-offline
+  - serverless-deployment-bucket
+package:
+  individually: true
+  # patterns:
+  #   - "infra/certificate/**"
+  #   - "infra/config/**"
+  #   - "dist/**"
+  #   - "template/**" # Copy templates as-is
+provider:
+  name: aws
+  profile: ${self:custom.profiles.${sls:stage}}
+  runtime: nodejs22.x
+  stage: ${sls:stage}
+  environment: ${param:env_param}
+  region: ap-northeast-1
+  memorySize: 512
+  logRetentionInDays: 7
+  deploymentBucket:
+    versioning: false
+    name: furusato-${sls:stage}-api-serverless
+    serverSideEncryption: AES256
+  apiGateway:
+    apiKeys:
+      - name: ${param:api_gw_key_name}
+        value: ${param:api_gw_key}
+
+layers:
+  dependencies:
+    path: infra/layers
+    compatibleRuntimes:
+      - nodejs20.x
+    name: ${self:service}-${sls:stage, self:provider.stage}-layer
+
+functions:
+  - ${file(./infra/functions/furusato-authorizer.yml)}
+  - ${file(./infra/functions/furusato-main.yml)}
+
+resources:
+  - ${file(./infra/resources/api-gateway.yml)}
+  - ${file(./infra/resources/policy.yml)}
+  - ${file(./infra/resources/iam-role.yml)}

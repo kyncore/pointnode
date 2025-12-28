@@ -1,0 +1,25 @@
+node_modules/
+infra/env/
+infra/layers/
+package-lock.json
+.env
+dist/
+!dist/pokepay.js
+.serverless
+certificate/*
+./token.sh
+token.sh
+backup.sql
+infra/certificate/*
+infra/config/*
+.DS_Store
+*.test.js
+tests/*
+tests/api/*
+*.internal.js
+*.html
+# Docker development files (share via other channels)
+docker/
+dynamo/
+*.sql
+.vscode/
